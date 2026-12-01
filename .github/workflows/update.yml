@@ -5,10 +5,10 @@ on:
     - cron: "0 21 * * *"   # 毎朝 6:00（日本時間）
     - cron: "0 3 * * *"    # 昼 12:00（日本時間）
     - cron: "0 9 * * *"    # 夕方 18:00（日本時間）
-  workflow_dispatch:
+  workflow_dispatch:       # 「Run workflow」ボタンで手動実行もできる
   push:
     branches: [main]
-    paths: ["feeds.yaml", "collect.py", "index.html"]
+    paths: ["feeds.yaml", "collect.py", "index.html", "sw.js", "manifest.webmanifest"]
 
 permissions:
   contents: read
@@ -30,3 +30,21 @@ jobs:
       - run: pip install -r requirements.txt
       - name: ファイルを並べ直す
         run: |
+          mkdir -p site scripts
+          cp collect.py scripts/
+          cp index.html sw.js manifest.webmanifest icon-*.png site/
+      - name: ニュースを集める
+        run: python scripts/collect.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
