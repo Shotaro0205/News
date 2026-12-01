@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["feeds.yaml", "site/**", "scripts/**"]
+    paths: ["feeds.yaml", "collect.py", "index.html"]
 
 permissions:
   contents: read
@@ -28,18 +28,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: ニュースを集める
-        run: python scripts/collect.py
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: ファイルを並べ直す
+        run: |
