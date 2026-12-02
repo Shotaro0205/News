@@ -1,85 +1,50 @@
-# ─────────────────────────────────────────────
-# ニュースソースの一覧
-# ・ここを書き換えると、次の自動収集から反映されます
-# ・GitHubのサイト上（iPhoneでも可）で直接編集できます
-#
-# 書き方は2通り
-#   - google: "検索ワード"        … Googleニュースの検索結果（日本語）
-#   - url: "https://..."          … サイトのRSSを直接指定
-#   name: は表示名（省略可）
-#
-# 検索ワードのコツ
-#   OR でどちらか   例: "紙化 OR 脱プラ"
-#   "..." で完全一致 例: "\"モノマテリアル\""
-#   -単語 で除外    例: "パッケージ -ソフトウェア"
-# ─────────────────────────────────────────────
+name: ニュースを集める
 
-settings:
-  keep_days: 7          # 何日前までの記事を残すか
-  max_per_category: 15  # 1カテゴリに表示する最大件数
+on:
+  schedule:
+    - cron: "0 21 * * *"   # 毎朝 6:00（日本時間）
+    - cron: "0 3 * * *"    # 昼 12:00（日本時間）
+    - cron: "0 9 * * *"    # 夕方 18:00（日本時間）
+  workflow_dispatch:       # 「Run workflow」ボタンで手動実行もできる
+  push:
+    branches: [main]
+    paths: ["feeds.yaml", "collect.py", "index.html", "sw.js", "manifest.webmanifest"]
 
-categories:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
 
-  - id: style
-    title: センス
-    icon: "✨"
-    sources:
-      - google: "site:casabrutus.com"
-        name: Casa BRUTUS
-      - url: "https://www.axismag.jp/feed/"
-        name: AXIS
-      - google: "site:pen-online.jp"
-        name: Pen
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
-  - id: view
-    title: 視点
-    icon: "💡"
-    sources:
-      - url: "https://rss.listen.style/p/smbslbmi/rss"
-        name: News Connect
-      - url: "https://note.com/kensuu/rss"
-        name: けんすう
-      - google: "\"塩野誠\""
-        name: 塩野誠
-      - google: "\"田中渓\""
-        name: 田中渓
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: ファイルを並べ直す
+        run: |
+          mkdir -p site scripts
+          cp collect.py scripts/
+          cp index.html sw.js manifest.webmanifest icon-*.png site/
+      - name: ニュースを集める
+        run: python scripts/collect.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
 
-  - id: ai
-    title: AIハック
-    icon: "⚡"
-    sources:
-      - url: "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml"
-        name: ITmedia AI+
-      - google: "site:wired.jp"
-        name: WIRED.jp
-      - google: "site:xtech.nikkei.com 生成AI OR AIエージェント"
-        name: 日経クロステック
-
-  - id: brand
-    title: ブランド・マーケ
-    icon: "📈"
-    sources:
-      - google: "site:xtrend.nikkei.com"
-        name: 日経クロストレンド
-      - google: "site:advertimes.com"
-        name: AdverTimes
-
-  - id: fashion
-    title: ファッション
-    icon: "👔"
-    sources:
-      - url: "https://www.wwdjapan.com/feed"
-        name: WWDJAPAN
-      - google: "site:fashionsnap.com"
-        name: FASHIONSNAP
-
-  - id: event
-    title: イベント
-    icon: "📅"
-    sources:
-      - google: "site:tokyoartbeat.com"
-        name: Tokyo Art Beat
-      - google: "site:casabrutus.com 展覧会 OR 展示 OR ポップアップ OR 開催"
-        name: Casa BRUTUS
-      - google: "site:pen-online.jp 展覧会 OR 展示 OR ポップアップ OR 開催"
-        name: Pen
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
