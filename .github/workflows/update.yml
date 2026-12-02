@@ -35,6 +35,8 @@ jobs:
           cp index.html sw.js manifest.webmanifest icon-*.png site/
       - name: ニュースを集める
         run: python scripts/collect.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # 未登録ならAI判定は自動でスキップ
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
