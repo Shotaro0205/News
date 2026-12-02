@@ -5,7 +5,6 @@
 #
 # 書き方は2通り
 #   - google: "検索ワード"        … Googleニュースの検索結果（日本語）
-#   - google_en: "search words"   … Googleニュースの検索結果（英語圏）
 #   - url: "https://..."          … サイトのRSSを直接指定
 #   name: は表示名（省略可）
 #
@@ -17,80 +16,70 @@
 
 settings:
   keep_days: 7          # 何日前までの記事を残すか
-  max_per_category: 80  # 1カテゴリに表示する最大件数
+  max_per_category: 15  # 1カテゴリに表示する最大件数
 
 categories:
+
+  - id: style
+    title: センス
+    icon: "✨"
+    sources:
+      - google: "site:casabrutus.com"
+        name: Casa BRUTUS
+      - url: "https://www.axismag.jp/feed/"
+        name: AXIS
+      - google: "site:pen-online.jp"
+        name: Pen
+
+  - id: view
+    title: 視点
+    icon: "💡"
+    sources:
+      - url: "https://rss.listen.style/p/smbslbmi/rss"
+        name: News Connect
+      - url: "https://note.com/kensuu/rss"
+        name: けんすう
+      - google: "\"塩野誠\""
+        name: 塩野誠
+      - google: "\"田中渓\""
+        name: 田中渓
 
   - id: ai
     title: AIハック
     icon: "⚡"
     sources:
-      - google: "生成AI 活用術 OR 使い方 OR 時短"
-        name: Google News
-      - google: "Claude Anthropic"
-        name: Google News
-      - google: "ChatGPT OR Gemini 新機能"
-        name: Google News
-      - google: "AIエージェント 業務 自動化 事例"
-        name: Google News
-      - google_en: "Claude AI tips OR workflow"
-        name: Google News (EN)
-      - url: "https://simonwillison.net/atom/everything/"
-        name: Simon Willison
-      - url: "https://hnrss.org/frontpage?points=300"
-        name: Hacker News
+      - url: "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml"
+        name: ITmedia AI+
+      - google: "site:wired.jp"
+        name: WIRED.jp
+      - google: "site:xtech.nikkei.com 生成AI OR AIエージェント"
+        name: 日経クロステック
 
-  - id: pack
-    title: 包装・環境
-    icon: "📦"
+  - id: brand
+    title: ブランド・マーケ
+    icon: "📈"
     sources:
-      - google: "軟包装"
-        name: Google News
-      - google: "パッケージ 紙化 OR 脱プラ"
-        name: Google News
-      - google: "モノマテリアル 包装 OR パッケージ"
-        name: Google News
-      - google: "プラスチック資源循環 OR 容器包装リサイクル"
-        name: Google News
-      - google: "デジタル印刷 パッケージ"
-        name: Google News
-      - google: "コンポスト 生分解性 包装"
-        name: Google News
-      - google: "PPWR OR 拡大生産者責任 包装"
-        name: Google News
-      - google_en: "flexible packaging paper-based OR recyclable"
-        name: Google News (EN)
-      - google_en: "sustainable packaging launch"
-        name: Google News (EN)
+      - google: "site:xtrend.nikkei.com"
+        name: 日経クロストレンド
+      - google: "site:advertimes.com"
+        name: AdverTimes
 
-  - id: style
-    title: ブランド・センス
-    icon: "✨"
+  - id: fashion
+    title: ファッション
+    icon: "👔"
     sources:
       - url: "https://www.wwdjapan.com/feed"
         name: WWDJAPAN
-      - url: "https://hypebeast.com/jp/feed"
-        name: Hypebeast JP
-      - google: "ブランド パッケージ リニューアル"
-        name: Google News
-      - google: "コラボ 限定 発売 デザイン"
-        name: Google News
-      - google: "コーヒー ロースター 新店 OR オープン"
-        name: Google News
-      - google: "デザイン賞 受賞 プロダクト OR パッケージ"
-        name: Google News
+      - google: "site:fashionsnap.com"
+        name: FASHIONSNAP
 
   - id: event
     title: イベント
     icon: "📅"
     sources:
-      - google: "展示会 包装 OR パッケージ 開催"
-        name: Google News
-      - google: "TOKYO PACK OR ジャパンパック OR interpack"
-        name: Google News
-      - google: "ポップアップ 東京 開催 ブランド"
-        name: Google News
-      - google: "AI イベント カンファレンス 開催"
-        name: Google News
-      - google: "SCAJ OR コーヒーフェスティバル"
-        name: Google News
+      - google: "site:tokyoartbeat.com"
+        name: Tokyo Art Beat
+      - google: "site:casabrutus.com 展覧会 OR 展示 OR ポップアップ OR 開催"
+        name: Casa BRUTUS
+      - google: "site:pen-online.jp 展覧会 OR 展示 OR ポップアップ OR 開催"
+        name: Pen
